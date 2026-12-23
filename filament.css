@@ -146,3 +146,4 @@ svg.dg text{font-family:"IBM Plex Sans",system-ui,sans-serif}
 .dash{stroke-dasharray:5 4}
 .hb0{fill:#ff8a5c}.hb1{fill:#ffb14a}.hb2{fill:#d9cc58}.hb3{fill:#7fd48a}.hb4{fill:#5cc6d8}
 .germ{fill:#ff6b72}
+.picker+.note{margin-top:14px}

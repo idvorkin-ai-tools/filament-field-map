@@ -183,6 +183,7 @@ def home() -> None:
 
   <section id="more"><h2>Worth ten minutes</h2>
   <div class="fcards">
+  <a class="fcard plain" href="{HUB}/3d-printing-field-map/"><span class="tx"><b>3D printing, explained</b><span class="d">The sister site: the printer’s parts, supports, layers, first layers, failures, colors and care.</span></span></a>
   <a class="fcard plain" href="basics.html"><span class="tx"><b>The basics that decide everything</b><span class="d">What an AMS is, drying, heat, weak layers, plates and glue, fumes, food.</span></span></a>
   <a class="fcard plain" href="which-spool.html"><span class="tx"><b>Which spool do I have?</b><span class="d">Reading the label, “soft PLA”, and what Bambu’s starter packs hold.</span></span></a>
   <a class="fcard plain" href="disagree.html"><span class="tx"><b>Where the sources disagree</b><span class="d">Bambu against Bambu, and makers against testers.</span></span></a>
