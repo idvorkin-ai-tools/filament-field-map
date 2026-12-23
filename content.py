@@ -9,6 +9,9 @@ S = "https://us.store.bambulab.com/products"
 
 SRC: dict[str, tuple[str, str]] = {
     "guide": ("https://bambulab.com/en/filament/guide", "Bambu Lab filament guide: strength, heat, drying and plate settings side by side"),
+    "ams": (f"{W}/x1/manual/intro-ams", "Bambu wiki: introduction to the AMS"),
+    "amsname": ("https://us.store.bambulab.com/products/ams-2-pro", "Bambu store: AMS 2 Pro"),
+    "ams2": (f"{W}/ams-2-pro/manual/intro-and-connection-guide", "Bambu wiki: AMS 2 Pro introduction"),
     "table": (f"{W}/general/filament-guide-material-table", "Bambu wiki: nozzle, AMS, plate and lid table"),
     "dry": (f"{W}/filament-acc/filament/dry-filament", "Bambu wiki: filament drying guide"),
     "glue": (f"{W}/general/how-to-use-bbl-liquid-glue", "Bambu wiki: how to use glue"),
@@ -95,6 +98,9 @@ SRC: dict[str, tuple[str, str]] = {
     "biofilm": ("https://pmc.ncbi.nlm.nih.gov/articles/PMC8192718/", "2021 study: bacteria on printed PLA"),
     "dish": ("https://real.mtak.hu/247468/1/446-article-p135.pdf", "2025 study: dishwashing printed PETG (PDF)"),
 }
+
+AMS_IS = "the box that holds up to four spools and feeds them to the printer"
+AMS_LONG = f"AMS stands for Automatic Material System: {AMS_IS} ([[more|@basics#ams]])."
 
 DOOR_PLA = (
     "Closed is fine in a room below 30 °C; the P2S pulls in outside air to keep PLA cool ([[P2S FAQ|faq]]). "
@@ -200,7 +206,7 @@ FILAMENTS: list[dict] = [
         "slug": "tpu", "name": "TPU 95A, 90A and 85A", "group": "Have or likely have", "tier": "care",
         "color": "#ff7a59", "finish": "rubber",
         "card": "Real rubbery plastic. Bends and springs back. Must be dry and can’t use the AMS.",
-        "one": "The bendy one: it squashes, stretches and springs back, and it needs a dry spool fed from outside the AMS.",
+        "one": "The bendy one: it squashes, stretches and springs back, and it needs a dry spool fed from outside the AMS (Automatic Material System, the box that holds up to four spools and feeds them to the printer).",
         "good": [
             "Phone cases, straps, feet, bumpers, gaskets, wheels, squishy toys.",
             "Surviving drops. Bambu gives it [[five stars out of five|table]] for impact.",
@@ -232,7 +238,7 @@ FILAMENTS: list[dict] = [
         "slug": "tpu-for-ams", "name": "TPU for AMS", "group": "Have or likely have", "tier": "easy",
         "color": "#ff9f43", "finish": "rubber",
         "card": "A harder TPU that feeds like PLA. Tough and springy, not squishy.",
-        "one": "TPU made stiff enough for the AMS to push, so you trade most of the squish for easy printing.",
+        "one": "TPU made stiff enough for the AMS to push, so you trade most of the squish for easy printing. AMS is the Automatic Material System, the box that holds up to four spools and feeds them to the printer.",
         "good": [
             "Phone covers, door stops, bumpers, cases, tool grips.",
             "Mixing a flexible color into an AMS print.",
@@ -297,7 +303,7 @@ FILAMENTS: list[dict] = [
         "good": [
             "Clips, snap-fits, hinges, toy cars, tool handles.",
             "Figures with thin legs or tails. Bambu rates its layer bond at [[25.9 kJ/m² against 13.8 for PLA Basic|guide]].",
-            "Using what you know: same plate, same AMS, same door.",
+            "Using what you know: same plate, same door, same AMS (Automatic Material System, the box that holds up to four spools and feeds them to the printer).",
         ],
         "bad": [
             "Heat. [[61 °C|guide]], still PLA.",
@@ -357,7 +363,7 @@ FILAMENTS: list[dict] = [
         ],
         "bad": [
             "Brass or stainless nozzles. The powder [[wears them out|pla]].",
-            "Heavy use through the AMS. The store says it works but [[wears it faster|s-glow]].",
+            "Heavy use through the AMS (Automatic Material System, the box that holds up to four spools and feeds them to the printer). The store says it works but [[wears it faster|s-glow]].",
             "Long sun exposure. Two hours of sun revives the glow, but a lot of it [[ages the plastic|s-glow]].",
         ],
         "feel": "Slightly rough, like very fine sandpaper. Pale green or cream in daylight.",
@@ -382,7 +388,7 @@ FILAMENTS: list[dict] = [
         "good": [
             "<b>Gradient</b> spools: one spool, colors that fade into each other. Bambu’s takes [[8 to 10 m of filament per change|s-grad]], so big prints show it and small ones barely do.",
             "<b>Two-color silk</b>: two colors side by side in one strand, so the print shifts [[as you turn it|s-silkmulti]].",
-            "<b>AMS color</b>: separate spools, a different color exactly where you want it.",
+            "<b>AMS color</b>: separate spools, a different color exactly where you want it. The AMS (Automatic Material System) is the box that holds up to four spools and feeds them to the printer.",
             "<b>Heat or sun reactive</b>: other brands sell PLA that changes at [[about 31 °C|a3color]], warm-hand temperature, or in sunlight.",
         ],
         "bad": [

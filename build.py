@@ -9,7 +9,7 @@ import json
 import re
 from pathlib import Path
 
-from content import FILAMENTS, PICKS, ROWS, SRC, TIER
+from content import AMS_LONG, FILAMENTS, PICKS, ROWS, SRC, TIER
 from drawings import DRAW
 
 ROOT = Path(__file__).parent
@@ -98,7 +98,9 @@ def bullets(items: list[str], cls: str) -> str:
 
 def filament(i: int, f: dict) -> None:
     label, why = TIER[f["tier"]]
-    rows = "".join(f'<div class="set"><dt>{k}</dt><dd>{v}</dd></div>' for k, v in f["p2s"].items())
+    # pages that name the AMS above the setup table explain it there, by hand
+    p2s = f["p2s"] if "Automatic Material System" in str(f) else f["p2s"] | {"AMS": f'{f["p2s"]["AMS"]} {AMS_LONG}'}
+    rows = "".join(f'<div class="set"><dt>{k}</dt><dd>{v}</dd></div>' for k, v in p2s.items())
     nxt = FILAMENTS[(i + 1) % len(FILAMENTS)]
     fail, fix = f["fail"]
     good_pic = DRAW[f["svg"]]() if f.get("svg") else ""
@@ -164,7 +166,8 @@ def home() -> None:
 
   <section id="picker"><h2>Which one should I use?</h2>
   <p class="hint">What are you making?</p>
-  {picks()}</section>
+  {picks()}
+  <p class="note">{AMS_LONG}</p></section>
 
   <section id="compare"><h2>Side by side</h2>
   <p>Bambu’s own filaments and its own test numbers, so they compare fairly with each other. Strength is how hard a flat-printed bar resists bending. “Softens at” is where a loaded bar starts to sag.</p>
@@ -180,7 +183,7 @@ def home() -> None:
 
   <section id="more"><h2>Worth ten minutes</h2>
   <div class="fcards">
-  <a class="fcard plain" href="basics.html"><span class="tx"><b>The basics that decide everything</b><span class="d">Drying, heat, weak layers, plates and glue, fumes, food.</span></span></a>
+  <a class="fcard plain" href="basics.html"><span class="tx"><b>The basics that decide everything</b><span class="d">What an AMS is, drying, heat, weak layers, plates and glue, fumes, food.</span></span></a>
   <a class="fcard plain" href="which-spool.html"><span class="tx"><b>Which spool do I have?</b><span class="d">Reading the label, “soft PLA”, and what Bambu’s starter packs hold.</span></span></a>
   <a class="fcard plain" href="disagree.html"><span class="tx"><b>Where the sources disagree</b><span class="d">Bambu against Bambu, and makers against testers.</span></span></a>
   </div></section>'''
@@ -195,7 +198,7 @@ def which_spool() -> None:
   <p>Bambu doesn’t sell anything by that name. If that’s how you remember the spool, it’s probably one of these.</p>
   <div class="cases">
   <div class="case"><h3>It says “Matte”</h3><p>Then it only <b>looks</b> soft. [[PLA Matte|@pla-matte]] is hard and snaps like other PLA. Bambu’s shop even sells it as a palette of [[“soft, subtle colors”|s-matte]].</p></div>
-  <div class="case"><h3>It says “TPU”, or has a number like 95A</h3><p>Then it’s rubbery plastic, not PLA. 85A, 90A and 95A go on the [[TPU page|@tpu]]. “TPU for AMS” has [[its own page|@tpu-for-ams]], because it feeds differently.</p></div>
+  <div class="case"><h3>It says “TPU”, or has a number like 95A</h3><p>Then it’s rubbery plastic, not PLA. 85A, 90A and 95A go on the [[TPU page|@tpu]]. “TPU for AMS” has [[its own page|@tpu-for-ams]], because it feeds differently. {AMS_LONG}</p></div>
   <div class="case"><h3>It says “Soft PLA”, “Flex PLA” or “Flexible PLA”</h3><p>Then it’s the real thing: PLA with [[plasticizer mixed in|a3soft]]. Other brands make it. It bends like a firm TPU, prints at about 190 to 220 °C, and softens at an even lower temperature than normal PLA. Print it slowly from the spool holder, not the AMS, and dry it first.</p></div>
   </div>
   <p><b>No label?</b> Bend a loose end of filament. Matte and Basic PLA are stiff and snap. Real soft PLA and TPU bend right over and spring back. “TPU for AMS” is in between: stiff, but it won’t snap.</p>
@@ -225,8 +228,18 @@ def which_spool() -> None:
 
 def basics() -> None:
     body = f'''  <h1>The basics that decide everything</h1>
-  <p class="one">Six ideas explain most good prints and most failures.</p>
-  <p class="jump">[[Dry|@basics#drying]] · [[Heat|@basics#heat]] · [[Layers|@basics#layers]] · [[Plates|@basics#plates]] · [[Fumes|@basics#fumes]] · [[Food|@basics#food]]</p>
+  <p class="one">Seven ideas explain most good prints and most failures.</p>
+  <p class="jump">[[The AMS|@basics#ams]] · [[Dry|@basics#drying]] · [[Heat|@basics#heat]] · [[Layers|@basics#layers]] · [[Plates|@basics#plates]] · [[Fumes|@basics#fumes]] · [[Food|@basics#food]]</p>
+
+  <h2 id="ams">The AMS is the box that feeds the spools</h2>
+  <p>AMS stands for [[Automatic Material System|amsname]]. It’s [[the box that holds up to four spools|ams]] and feeds them to the printer. It swaps from one to another in the middle of a print, so one model can have several colors or a second plastic for its supports.</p>
+  <dl class="sets">
+  <div class="set"><dt>AMS</dt><dd>The first version. Four spools.</dd></div>
+  <div class="set"><dt>AMS 2 Pro</dt><dd>The newer one, and the one in the P2S Combo. Four spools, and it can also [[dry them, up to 65&nbsp;°C|ams2]].</dd></div>
+  <div class="set"><dt>AMS HT</dt><dd>Holds one spool and dries it hotter, [[up to 85&nbsp;°C|dry]].</dd></div>
+  <div class="set"><dt>AMS lite</dt><dd>Open arms, for Bambu’s A series. It doesn’t fit a P2S.</dd></div>
+  </dl>
+  <p>No AMS, or a spool it can’t feed? The <b>spool holder</b> on the outside of the printer takes one spool at a time.</p>
 
   <h2 id="drying">Wet filament prints badly</h2>
   <p>Plastic soaks up water from the air. In the nozzle that water turns to steam. You hear popping, you see hairs and bubbles, and the layers [[hold together less well|dry]].</p>
@@ -284,8 +297,8 @@ def basics() -> None:
   <p>Bambu says its PLA is [[not food-contact grade, except PLA Pure|pla]]. PLA Pure passed an EU food-contact test on printed samples. Even so, Bambu says the result can change with [[your printer and how you use it|plapure]].</p>
   <p>Dishwashers don’t rescue it. In one study a dishwasher cleaned printed PETG better than hand washing, but it also [[changed the part’s strength|dish]]. PLA would simply warp.</p>
   <p><b>Our rule:</b> print the holder, not the bowl. A cookie cutter used once on cold dough and thrown away is a small risk. A mug isn’t worth it.</p>
-  {sources(["dry", "tpu", "guide", "tdspla", "tdspetg", "cnc3", "asu", "plates", "table", "byrley", "azimi", "vocs", "epa", "niosh", "abs", "faq", "s-basic", "biofilm", "dish", "prupla", "prufood", "pla", "plapure"], 0)}'''
-    page("basics.html", "The basics that decide everything", "Drying, heat, weak layers, plates and glue, fumes and food contact for 3D printing, in plain words.", "THE BASICS", "six ideas", body)
+  {sources(["ams", "amsname", "ams2", "dry", "tpu", "guide", "tdspla", "tdspetg", "cnc3", "asu", "plates", "table", "byrley", "azimi", "vocs", "epa", "niosh", "abs", "faq", "s-basic", "biofilm", "dish", "prupla", "prufood", "pla", "plapure"], 0)}'''
+    page("basics.html", "The basics that decide everything", "What an AMS is, drying, heat, weak layers, plates and glue, fumes and food contact for 3D printing, in plain words.", "THE BASICS", "seven ideas", body)
 
 
 def disagree() -> None:
@@ -293,7 +306,7 @@ def disagree() -> None:
         ("Door open or closed for PLA?",
          "Bambu’s [[general table|table]] says to open the door or lift the lid once the plate is above 45 °C, and the P2S preset uses 55. Bambu’s [[P2S FAQ|faq]] says that isn’t needed below 30 °C room temperature, because the P2S pulls in outside air.",
          "Closed, unless the room is hot. The FAQ is about this printer; the table covers all of them. Open it for the [[PLA/PETG support trick|@supports]], where Bambu names the P2S."),
-        ("How hard is TPU for AMS?", "Bambu’s [[guide|guide]] says 63D. Its [[shop|s-tpuams]] says 68D.", "Either way it’s stiff. Don’t buy it to squeeze."),
+        ("How hard is TPU for AMS?", "(AMS is the Automatic Material System, the box that holds up to four spools and feeds them to the printer.) Bambu’s [[guide|guide]] says 63D. Its [[shop|s-tpuams]] says 68D.", "Either way it’s stiff. Don’t buy it to squeeze."),
         ("Can Silk+ go on a Cool Plate SuperTack?", "The [[guide|guide]] lists a temperature for it and the P2S preset has one. The [[shop page|s-silk]] says not compatible, and the [[PLA guide|pla]] says not recommended.", "Use textured PEI."),
         ("Can PLA Glow use the AMS and a stainless nozzle?", "AMS: [[not recommended|table]], or [[fine with faster wear|s-glow]]. Nozzle: the [[guide|guide]] allows stainless; the [[PLA guide|pla]] demands hardened steel.", "Spool holder and hardened steel. The P2S has both."),
         ("Do I need to dry PLA?", "“[[Optional|guide]]”, “[[recommended|dry]]” and “[[usually less often|pla]]”, all from Bambu.", "Print first. Dry it if it strings."),
